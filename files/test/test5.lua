@@ -169,32 +169,35 @@ end
 if not cs then return end
 if cs.name == "Menu" then
 	local total = {}
+	local duplicates = {}
 	levelsPaletteFromFolder({ "" }, "Custom Levels/", total)
 	cs.playedLevelsJson = LevelManager:loadPlayedLevels()
+
 	utilitools.folderManager.delete("Custom Levels/{Ranks}")
 	utilitools.folderManager.delete("Custom Levels/{ABC}")
 	utilitools.folderManager.delete("Custom Levels/{Diff}")
 	utilitools.folderManager.delete("Custom Levels/{Variants}")
-	utilitools.folderManager.delete("Custom Levels/{Song Name}")
+
 	for _, level in ipairs(total or {}) do
 		if not level.duplicate then
 			if level.realPath ~= level.newPath then
 				modlog(mod, "Moving", level.name)
-				-- modlog(mod, level.newPath, level.realPath)
-				-- modlog(mod, level.realPath:sub(1, -1 - #level.realPath:match("([^/]+)$")) .. level.saveName, level.newPath .. "/")
-				-- utils.moveDirectory(level.realPath, level.newPath)
+
+				love.filesystem.createDirectory(level.newDir)
 				utilitools.folderManager.copy(level.newPath, level.realPath)
 				utilitools.folderManager.delete(level.realPath)
-				love.filesystem.createDirectory(level.newDir)
+
 				local redirectPath = level.realPath:sub(1, -1 - #level.realPath:match("([^/]+)$")) .. level.saveName .. ".redirect"
 				local success, e = love.filesystem.write(redirectPath, level.newPath .. "/")
 				if not success then modlog(mod, e) end
 			end
-			local function doStuffCrankless(variant)
+
+			local function addShortcuts(variant)
 				do -- rank
 					local saveName = LevelManager:getLevelSaveName(level.data, variant)
 					local playedData = cs.playedLevelsJson[saveName]
 					local rank, add = nil, "none"
+					local almost = ";("
 					if playedData then
 						rank, add = GameManager:gradeCalc(playedData.pctGrade)
 						if playedData.gotShinyPRank and rank == "perfect" then
@@ -203,19 +206,45 @@ if cs.name == "Menu" then
 						if playedData.misses == 0 and rank ~= "perfect" then
 							rank, add = "FC", "none"
 						end
-						local almost = mods["happy-almost-rank"] and mods["happy-almost-rank"].enabled and ({ owo = ";3", happy = ";)" })[mods["happy-almost-rank"].config.face] or ";("
+						almost = mods["happy-almost-rank"] and mods["happy-almost-rank"].enabled and ({ owo = ";3", happy = ";)" })[mods["happy-almost-rank"].config.face] or ";("
 						if playedData.misses + playedData.barelies == 1 then
 							rank, add = almost, "none"
-							if playedData.misses == 0 and mods.expanded_almost_ranks and mods.expanded_almost_ranks.enabled then
-								add = "plus"
-							end
+							if playedData.misses == 0 and mods.expanded_almost_ranks and mods.expanded_almost_ranks.enabled then add = "plus" end
 						end
 					end
 					rank = ({ what = "WHAT", perfect = "P" })[rank or "Unplayed"] or rank
 					add = ({ none = "", plus = "+", minus = "-" })[add] or "."
 					rank = rank and rank:upper() .. add or "Unplayed"
 
-					local path = "Custom Levels/{Ranks}/{" .. rank .. "}/"
+					local ranks = {
+						["WHAT+"] = 1,
+						["P+"] = 2,
+						["P"] = 3,
+						[almost .. "+"] = 4,
+						[almost] = 5,
+						["FC"] = 6,
+						["S+"] = 7,
+						["S"] = 8,
+						["A+"] = 9,
+						["A"] = 10,
+						["B+"] = 11,
+						["B"] = 12,
+						["B-"] = 13,
+						["C+"] = 14,
+						["C"] = 15,
+						["C-"] = 16,
+						["D+"] = 17,
+						["D"] = 18,
+						["D-"] = 19,
+						["F"] = 20,
+						["WHAT"] = 21,
+						["Unplayed"] = 22
+					}
+
+					local rankPrefix = tostring(ranks[rank] or 0)
+					rankPrefix = ("0"):rep(math.ceil(math.log10(utilitools.table.tableAmount(ranks))) - #rankPrefix) .. rankPrefix
+
+					local path = "Custom Levels/{Ranks}/" .. rankPrefix .. " {" .. rank .. "}/"
 
 					love.filesystem.createDirectory(path)
 
@@ -248,12 +277,9 @@ if cs.name == "Menu" then
 				end
 			end
 			if level.manifest and level.data.variants then
-				for _, variant in ipairs(level.data.variants) do
-					doStuffCrankless(variant)
-				end
-			else
-				doStuffCrankless()
-			end
+				for _, variant in ipairs(level.data.variants) do addShortcuts(variant) end
+			else addShortcuts() end
+
 			do -- first letter
 				local firstLetter = rtf:sanitize_text(level.saveName):sub(1, 1):upper()
 				local path = "Custom Levels/{ABC}/{" .. firstLetter .. "}/"
@@ -264,9 +290,13 @@ if cs.name == "Menu" then
 				if not success then modlog(mod, e) end
 			end
 		else
-			modlog(mod, "Duplicate", level.name, level.realPath)
+			table.insert(duplicates, level)
 		end
 	end
+
+	table.sort(duplicates, function(a, b) if a.name ~= b.name then return a.name < b.name end return a.realPath < b.realPath end)
+
+	for _, level in ipairs(duplicates) do modlog(mod, "Duplicate", level.name, level.realPath) end
 elseif cs.name == "BetterCostumes" then
 	local path = utilitools.folderManager.modPath(mods["better-costumes"]) .. "/states/BetterCostumes.lua"
 	bs.fromPath("BetterCostumes", path)

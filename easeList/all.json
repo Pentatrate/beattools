@@ -23,7 +23,7 @@
 	"level.metadata.bg": false,
 	"level.metadata.difficulty": 0,
 	"level.metadata.lightWarning": false,
-	"level.properties.formatversion": 18,
+	"level.properties.formatversion": 22,
 	"level.properties.offset": 8,
 	"level.properties.speed": 70,
 	"maxHits": 0,
@@ -36,7 +36,6 @@
 	"p.angleDelta": 0,
 	"p.anglePrevFrame": 0,
 	"p.batchOutline": false,
-	"p.bobI": 0,
 	"p.bodyPulse": 0,
 	"p.bodyRadius": 20,
 	"p.cMode": true,
@@ -73,7 +72,6 @@
 	"rateMod": 1,
 	"scrollSpeed": 1,
 	"songLoaded": true,
-	"startBeat": -8,
 	"variant.difficulty": 0,
 	"vfx.accuracyPlusX": 0,
 	"vfx.accuracyPlusY": 0,
@@ -302,16 +300,12 @@
 	"vfx.chromaticAberration.enabled": false,
 	"vfx.chromaticAberration.intensity": 1,
 	"vfx.chromaticAberration.threshold": 1,
-	"loadingBeats": false,
 
 	"allowNegativeHoldLeniencyPleaseOnlyEnableThisIfYouKnowWhatYouAreDoing": false,
 	"allowPause": true,
 	"glitchedWindowTimer": 10,
 
-	"level.bpm": 1.234,
 	"level.metadata.loopPointsEnable": false,
-	"level.properties.loadBeat": -1,
-	"level.properties.startingBeat": -8,
 
 	"maxCombo": 0,
 	"outlineOnlyHUD": -1,
@@ -322,6 +316,15 @@
 	"p.faceIndex.happy": 2,
 	"p.faceIndex.idle": 0,
 	"p.faceIndex.miss": 1,
+
+	"p.faceIndex.closed": 6,
+	"p.faceIndex.dots": 11,
+	"p.faceIndex.halfclosed": 7,
+	"p.faceIndex.sad": 9,
+	"p.faceIndex.spiral": 13,
+	"p.faceIndex.unimpressed": 10,
+	"p.faceIndex.wink": 12,
+	"p.faceIndex.xx": 8,
 
 	"p.time": 0,
 	"p.useFaceStencil": false,
@@ -361,12 +364,8 @@
 
 	"songOffset": 0,
 	"startPending": false,
-	"timingInfo.initial.beatOffset": 0,
-	"timingInfo.initial.bpm": 1.234,
-	"timingInfo.initial.timeOffsetSeconds": 0,
 
 	"variant.hidden": false,
-	"variant.slot": 0,
 
 	"vfx.bgNoise_OLD.a": 1,
 	"vfx.bgNoise_OLD.b": 1,
@@ -400,5 +399,21 @@
 	"rtf.timeScale": 1,
 	"rtf.timeThresholdChangeRate": 30,
 
-	"vfx.oldDitherLogic": false
+	"vfx.oldDitherLogic": false,
+
+	"p.faceRotation": 0,
+	"p.faceScale": 1,
+	"p.faceScaleX": 1,
+	"p.faceScaleY": 1,
+
+	"vfx.accuracyRankY": 0,
+
+	"vfx.notesDefaultOnPlayerCanvas": true,
+	"vfx.particlesOnPlayerCanvas": true,
+
+	"startBeat": 0,
+	"skipLevelData": true,
+	"level.properties.retimesAffectBPM": true,
+	"decoCorruptShaderChanceMult": 1,
+	"p.dizzy": 0
 }

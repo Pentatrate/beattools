@@ -15,7 +15,6 @@
 	"p.angleDelta": 0,
 	"p.anglePrevFrame": 0,
 	"p.batchOutline": false,
-	"p.bobI": 0,
 	"p.cMode": true,
 	"p.circleX": 0,
 	"p.circleY": 0,
@@ -30,5 +29,8 @@
 	"rateMod": 1,
 	"songLoaded": false,
 	"startBeat": 0,
-	"vfx.time": 0
+	"vfx.time": 0,
+	"skipLevelData": true,
+	"level.properties.retimesAffectBPM": true,
+	"p.dizzy": 0
 }

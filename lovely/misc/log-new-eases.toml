@@ -1,0 +1,17 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Fix for penta's dream skin ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''local oLTotal = 0'''
+payload = '''
+if cs and cs.name and cs.name == "Game" and mods.beattools.config.logNewEases then
+	utilitools.files.beattools.test2()
+end'''
+position = "after"
+target = "obj/GameManager.lua"
+times = 1

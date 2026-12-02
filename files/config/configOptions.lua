@@ -1192,15 +1192,6 @@ return {
 		default = true,
 		off = false
 	},
-	test = {
-		type = "sliderInt",
-		name = "TEST",
-		tooltips = { short = "test" },
-		default = -1,
-		min  = -1,
-		max = 8,
-		colored = true
-	},
 	splashTextWindow = {
 		type = "bool",
 		name = "Splash Text Window",
@@ -1515,6 +1506,13 @@ return {
 		tooltips = { short = "The radius of notes in the editor" },
 		default = 8,
 		off = 8
+	},
+	logNewEases = {
+		type = "bool",
+		name = "Log New Eases",
+		tooltips = { short = "Automatically find new eases for the ease list\nMade for the developer of this mod" },
+		default = false,
+		off = false
 	},
 
 	-- Internal Variables (as a replacement instead of using global variables)
